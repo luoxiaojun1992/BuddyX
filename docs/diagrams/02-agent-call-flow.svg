@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M2 2L8 5L2 8" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'PingFang SC','Heiti SC','Noto Sans SC',sans-serif}
+    .title{font-size:15px;font-weight:600;fill:#26215C}
+    .step{font-size:12px;font-weight:600;fill:#26215C}
+    .desc{font-size:10px;fill:#5F5E5A}
+    .code{font-size:13px;font-weight:700;fill:#534AB7;font-family:'SF Mono',Monaco,monospace}
+  </style>
+  <text class="title" x="340" y="22" text-anchor="middle">Agent 调用模型（程序统一编排）</text>
+
+  <!-- User -->
+  <rect x="260" y="40" width="160" height="30" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+  <text class="step" x="340" y="59" text-anchor="middle" dominant-baseline="central">用户提问</text>
+  <line x1="340" y1="70" x2="340" y2="88" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- Business Layer: Program -->
+  <rect x="220" y="92" width="240" height="36" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text class="code" x="340" y="108" text-anchor="middle" dominant-baseline="central">业务层 → UserAgent 处理</text>
+  <text class="desc" x="340" y="122" text-anchor="middle" dominant-baseline="central">收集上下文 + 调用Agent分析</text>
+  <line x1="340" y1="128" x2="340" y2="146" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- SystemAgent review -->
+  <rect x="220" y="150" width="240" height="36" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text class="code" x="340" y="166" text-anchor="middle" dominant-baseline="central">业务层 → SystemAgent 审核</text>
+  <text class="desc" x="340" y="180" text-anchor="middle" dominant-baseline="central">需要专家？领域？指定Agent？</text>
+  <line x1="340" y1="186" x2="340" y2="204" stroke="#888780" stroke-width="1"/>
+
+  <!-- Decision -->
+  <polygon points="340,208 420,250 340,292 260,250" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+  <text class="step" x="340" y="248" text-anchor="middle" dominant-baseline="central">需要?</text>
+
+  <!-- No -->
+  <line x1="260" y1="250" x2="140" y2="250" stroke="#888780" stroke-width="1"/>
+  <text class="desc" x="200" y="242">否</text>
+  <rect x="60" y="238" width="80" height="24" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+  <text class="step" x="100" y="254" text-anchor="middle" dominant-baseline="central">返回用户</text>
+
+  <!-- Yes -->
+  <line x1="420" y1="250" x2="540" y2="250" stroke="#888780" stroke-width="1"/>
+  <text class="desc" x="475" y="242">是</text>
+  <rect x="520" y="230" width="140" height="40" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.5"/>
+  <text class="code" x="590" y="246" text-anchor="middle" dominant-baseline="central">Publish → Topic</text>
+  <text class="code" x="590" y="262" text-anchor="middle" dominant-baseline="central">agent.{domain}</text>
+  <line x1="590" y1="270" x2="590" y2="288" stroke="#888780" stroke-width="1" marker-end="url(#arr)"/>
+
+  <!-- ExpertAgent -->
+  <rect x="520" y="292" width="140" height="36" rx="8" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1"/>
+  <text class="step" x="590" y="308" text-anchor="middle" dominant-baseline="central">ExpertAgent Subscribe</text>
+  <text class="desc" x="590" y="322" text-anchor="middle" dominant-baseline="central">处理 → Publish 返回</text>
+
+  <!-- Bottom -->
+  <rect x="60" y="300" width="440" height="24" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+  <text class="desc" x="280" y="316" text-anchor="middle" fill="#A32D2D">&#x2716; 禁止 Agent 间直接互相调用（防止循环 → token 无限消耗）</text>
+  <text class="desc" x="120" y="350" text-anchor="start" fill="#3C3489">程序统一编排 · 全队列通信 · Agent 无状态</text>
+</svg>

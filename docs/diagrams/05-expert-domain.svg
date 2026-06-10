@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380">
+  <style>
+    text{font-family:'PingFang SC','Heiti SC','Noto Sans SC',sans-serif}
+    .title{font-size:15px;font-weight:600;fill:#26215C}
+    .domain{font-size:13px;font-weight:600;fill:#26215C}
+    .agent-name{font-size:11px;fill:#5F5E5A;font-weight:500}
+    .desc{font-size:10px;fill:#888}
+    .label{font-size:10px;fill:#3C3489;font-weight:500}
+  </style>
+
+  <text class="title" x="340" y="22" text-anchor="middle">专家 Agent 领域模型（后台可配置）</text>
+
+  <!-- Admin Backend -->
+  <rect x="250" y="36" width="180" height="30" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+  <text class="domain" x="340" y="55" text-anchor="middle" dominant-baseline="central">管理后台</text>
+
+  <line x1="340" y1="66" x2="340" y2="82" stroke="#888780" stroke-width="1"/>
+
+  <!-- Domain 1 -->
+  <rect x="40" y="86" width="195" height="130" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+  <text class="domain" x="137" y="106" text-anchor="middle">金融咨询领域</text>
+  <text class="label" x="137" y="120" text-anchor="middle">domain: finance</text>
+  <rect x="52" y="128" width="172" height="28" rx="5" fill="#B5D4F4"/>
+  <text class="agent-name" x="138" y="145" text-anchor="middle" dominant-baseline="central">Expert-01 (gpt-4o)</text>
+  <rect x="52" y="160" width="172" height="28" rx="5" fill="#B5D4F4"/>
+  <text class="agent-name" x="138" y="177" text-anchor="middle" dominant-baseline="central">Expert-02 (gpt-4o)</text>
+  <text class="label" x="137" y="205" text-anchor="middle">tag: 投资·理财·保险</text>
+
+  <!-- Domain 2 -->
+  <rect x="245" y="86" width="195" height="130" rx="10" fill="#EAF3DE" stroke="#3B6D11" stroke-width="1"/>
+  <text class="domain" x="342" y="106" text-anchor="middle">法律咨询领域</text>
+  <text class="label" x="342" y="120" text-anchor="middle">domain: legal</text>
+  <rect x="257" y="128" width="172" height="28" rx="5" fill="#C0DD97"/>
+  <text class="agent-name" x="343" y="145" text-anchor="middle" dominant-baseline="central">Expert-01 (gpt-4o)</text>
+  <rect x="257" y="160" width="172" height="28" rx="5" fill="#C0DD97"/>
+  <text class="agent-name" x="343" y="177" text-anchor="middle" dominant-baseline="central">Expert-02 (claude)</text>
+  <text class="label" x="342" y="205" text-anchor="middle">tag: 合同·劳动·知识产权</text>
+
+  <!-- Domain 3 -->
+  <rect x="450" y="86" width="195" height="130" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+  <text class="domain" x="547" y="106" text-anchor="middle">健康咨询领域</text>
+  <text class="label" x="547" y="120" text-anchor="middle">domain: health</text>
+  <rect x="462" y="128" width="172" height="28" rx="5" fill="#CECBF6"/>
+  <text class="agent-name" x="548" y="145" text-anchor="middle" dominant-baseline="central">Expert-01 (gpt-4o)</text>
+  <rect x="462" y="160" width="172" height="28" rx="5" fill="#CECBF6"/>
+  <text class="agent-name" x="548" y="177" text-anchor="middle" dominant-baseline="central">Expert-02 (gpt-4o)</text>
+  <text class="label" x="547" y="205" text-anchor="middle">tag: 营养·运动·心理</text>
+
+  <!-- Routing -->
+  <rect x="40" y="230" width="605" height="50" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="domain" x="342" y="250" text-anchor="middle">路由规则</text>
+  <text class="desc" x="342" y="268" text-anchor="middle">SystemAgent 审核 → 语义匹配 → 领域标签匹配 → 负载均衡 → LPUSH queue:agent:{domain}</text>
+
+  <!-- Config -->
+  <rect x="40" y="294" width="605" height="60" rx="10" fill="#F1EFE8" stroke="#D3D1C7" stroke-width="0.5"/>
+  <text class="domain" x="342" y="314" text-anchor="middle">后台配置项</text>
+  <text class="desc" x="342" y="332" text-anchor="middle">domain name · code · tags · expert agents (model/system_prompt/kb_ids) · priority · max_concurrency</text>
+  <text class="desc" x="342" y="348" text-anchor="middle">新增领域无需改代码，后台创建 domain + expert_agent → 立即可用</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <style>
+    text{font-family:'PingFang SC','Heiti SC','Noto Sans SC',sans-serif}
+    .t{font-size:14px;fill:#26215C;font-weight:500}
+    .ts{font-size:11px;fill:#5F5E5A;font-weight:400}
+    .layer-label{font-size:12px;fill:#3C3489;font-weight:500}
+  </style>
+
+  <!-- Frontend -->
+  <rect x="40" y="20" width="600" height="46" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text class="layer-label" x="56" y="40">前端层</text>
+  <rect x="60" y="42" width="110" height="20" rx="6" fill="#CECBF6"/>
+  <text class="ts" x="115" y="54" text-anchor="middle" dominant-baseline="central">Buddy 聊天 UI</text>
+  <rect x="280" y="42" width="90" height="20" rx="6" fill="#CECBF6"/>
+  <text class="ts" x="325" y="54" text-anchor="middle" dominant-baseline="central">后台管理</text>
+  <line x1="340" y1="66" x2="340" y2="82" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- API Gateway -->
+  <rect x="40" y="84" width="600" height="40" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="layer-label" x="56" y="102">API 网关层</text>
+  <rect x="140" y="92" width="75" height="22" rx="6" fill="#9FE1CB"/>
+  <text class="ts" x="177" y="105" text-anchor="middle" dominant-baseline="central">JWT 认证</text>
+  <rect x="225" y="92" width="75" height="22" rx="6" fill="#9FE1CB"/>
+  <text class="ts" x="262" y="105" text-anchor="middle" dominant-baseline="central">限流控制</text>
+  <rect x="310" y="92" width="75" height="22" rx="6" fill="#9FE1CB"/>
+  <text class="ts" x="347" y="105" text-anchor="middle" dominant-baseline="central">请求路由</text>
+  <rect x="395" y="92" width="75" height="22" rx="6" fill="#9FE1CB"/>
+  <text class="ts" x="432" y="105" text-anchor="middle" dominant-baseline="central">审计入口</text>
+  <line x1="340" y1="124" x2="340" y2="140" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Business Layer -->
+  <rect x="40" y="142" width="600" height="54" rx="12" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="layer-label" x="56" y="162">业务层</text>
+  <rect x="140" y="154" width="105" height="20" rx="6" fill="#FAC775"/>
+  <text class="ts" x="192" y="166" text-anchor="middle" dominant-baseline="central">Buddy生命周期</text>
+  <rect x="255" y="154" width="95" height="20" rx="6" fill="#FAC775"/>
+  <text class="ts" x="302" y="166" text-anchor="middle" dominant-baseline="central">次数校验</text>
+  <rect x="360" y="154" width="95" height="20" rx="6" fill="#FAC775"/>
+  <text class="ts" x="407" y="166" text-anchor="middle" dominant-baseline="central">编排调度</text>
+  <rect x="465" y="154" width="90" height="20" rx="6" fill="#FAC775"/>
+  <text class="ts" x="510" y="166" text-anchor="middle" dominant-baseline="central">上下文收集</text>
+  <line x1="340" y1="196" x2="340" y2="210" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- NSQ Queue -->
+  <rect x="40" y="212" width="600" height="40" rx="12" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="layer-label" x="56" y="230">NSQ 消息队列</text>
+  <rect x="200" y="220" width="115" height="22" rx="6" fill="#FAC775"/>
+  <text class="ts" x="257" y="233" text-anchor="middle" dominant-baseline="central">Agent通信Topic</text>
+  <rect x="335" y="220" width="115" height="22" rx="6" fill="#FAC775"/>
+  <text class="ts" x="392" y="233" text-anchor="middle" dominant-baseline="central">系统事件Topic</text>
+  <text class="ts" x="520" y="233" text-anchor="middle" dominant-baseline="central">Publish/Subscribe</text>
+  <line x1="340" y1="252" x2="340" y2="266" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- System Agent -->
+  <rect x="40" y="268" width="600" height="56" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+  <text class="layer-label" x="56" y="290">系统调度层 (System Agent)</text>
+  <rect x="100" y="292" width="90" height="22" rx="6" fill="#B5D4F4"/>
+  <text class="ts" x="145" y="305" text-anchor="middle" dominant-baseline="central">Session管理</text>
+  <rect x="200" y="292" width="90" height="22" rx="6" fill="#B5D4F4"/>
+  <text class="ts" x="245" y="305" text-anchor="middle" dominant-baseline="central">路由审核</text>
+  <rect x="300" y="292" width="90" height="22" rx="6" fill="#B5D4F4"/>
+  <text class="ts" x="345" y="305" text-anchor="middle" dominant-baseline="central">领域匹配</text>
+  <rect x="400" y="292" width="90" height="22" rx="6" fill="#B5D4F4"/>
+  <text class="ts" x="445" y="305" text-anchor="middle" dominant-baseline="central">统一调度</text>
+  <line x1="340" y1="324" x2="340" y2="338" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Agent Instances -->
+  <rect x="40" y="340" width="600" height="56" rx="12" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+  <text class="layer-label" x="56" y="362">Agent 实例层</text>
+  <rect x="150" y="354" width="85" height="22" rx="6" fill="#C0DD97"/>
+  <text class="ts" x="192" y="367" text-anchor="middle" dominant-baseline="central">用户 Buddy</text>
+  <text class="ts" x="192" y="382" text-anchor="middle" dominant-baseline="central" fill="#854F0B">(交互时留存)</text>
+  <rect x="300" y="354" width="95" height="22" rx="6" fill="#C0DD97"/>
+  <text class="ts" x="347" y="367" text-anchor="middle" dominant-baseline="central">专家Agent</text>
+  <text class="ts" x="347" y="382" text-anchor="middle" dominant-baseline="central" fill="#3B6D11">多领域×N实例</text>
+  <line x1="340" y1="396" x2="340" y2="410" stroke="#888780" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Engine + Data -->
+  <rect x="40" y="412" width="290" height="52" rx="12" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="layer-label" x="56" y="434">Agent 引擎</text>
+  <rect x="50" y="440" width="58" height="16" rx="4" fill="#9FE1CB"/>
+  <text class="ts" x="79" y="450" text-anchor="middle" dominant-baseline="central">Session</text>
+  <rect x="115" y="440" width="55" height="16" rx="4" fill="#9FE1CB"/>
+  <text class="ts" x="142" y="450" text-anchor="middle" dominant-baseline="central">Memory</text>
+  <rect x="177" y="440" width="55" height="16" rx="4" fill="#9FE1CB"/>
+  <text class="ts" x="204" y="450" text-anchor="middle" dominant-baseline="central">Skill</text>
+  <rect x="239" y="440" width="55" height="16" rx="4" fill="#9FE1CB"/>
+  <text class="ts" x="266" y="450" text-anchor="middle" dominant-baseline="central">Model</text>
+
+  <rect x="340" y="412" width="300" height="52" rx="12" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text class="layer-label" x="356" y="434">数据层</text>
+  <rect x="350" y="440" width="90" height="16" rx="4" fill="#D3D1C7"/>
+  <text class="ts" x="395" y="450" text-anchor="middle" dominant-baseline="central">MongoDB</text>
+  <rect x="448" y="440" width="70" height="16" rx="4" fill="#D3D1C7"/>
+  <text class="ts" x="483" y="450" text-anchor="middle" dominant-baseline="central">Redis</text>
+</svg>

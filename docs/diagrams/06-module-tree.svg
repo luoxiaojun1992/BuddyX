@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320">
+  <style>
+    text{font-family:'PingFang SC','Heiti SC','Noto Sans SC',sans-serif}
+    .dir{font-size:13px;fill:#534AB7;font-weight:600}
+    .file{font-size:11px;fill:#5F5E5A}
+    .comment{font-size:10px;fill:#888}
+    .module{font-size:13px;fill:#26215C;font-weight:500}
+  </style>
+
+  <text class="module" x="340" y="20" text-anchor="middle">engine/ 模块目录结构</text>
+
+  <!-- Row 1 -->
+  <!-- session/ -->
+  <rect x="40" y="34" width="195" height="58" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text class="dir" x="52" y="52">session/</text>
+  <text class="file" x="52" y="68">manager.go</text>
+  <text class="comment" x="125" y="68">多Session创建/销毁/路由</text>
+  <text class="file" x="52" y="82">isolation.go</text>
+  <text class="comment" x="120" y="82">Session隔离策略</text>
+
+  <!-- memory/ -->
+  <rect x="245" y="34" width="195" height="72" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="dir" x="257" y="52">memory/</text>
+  <text class="file" x="257" y="68">history.go</text>
+  <text class="comment" x="320" y="68">聊天记录存储与检索</text>
+  <text class="file" x="257" y="84">compressor.go</text>
+  <text class="comment" x="345" y="84">记忆压缩/摘要生成</text>
+  <text class="file" x="257" y="100">retriever.go</text>
+  <text class="comment" x="330" y="100">RAG检索</text>
+
+  <!-- skill/ -->
+  <rect x="450" y="34" width="195" height="72" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+  <text class="dir" x="462" y="52">skill/</text>
+  <text class="file" x="462" y="68">server.go</text>
+  <text class="comment" x="510" y="68">MCP服务端</text>
+  <text class="file" x="462" y="84">client.go</text>
+  <text class="comment" x="505" y="84">MCP客户端</text>
+  <text class="file" x="462" y="100">registry.go</text>
+  <text class="comment" x="520" y="100">注册与管理</text>
+
+  <!-- Row 2 -->
+  <!-- provider/ -->
+  <rect x="40" y="114" width="195" height="58" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="dir" x="52" y="132">provider/</text>
+  <text class="file" x="52" y="148">provider.go</text>
+  <text class="comment" x="120" y="148">Provider接口定义</text>
+  <text class="file" x="52" y="164">anthropic.go</text>
+  <text class="comment" x="135" y="164">Anthropic适配</text>
+
+  <!-- agent/ -->
+  <rect x="245" y="114" width="195" height="86" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+  <text class="dir" x="257" y="132">agent/</text>
+  <text class="file" x="257" y="148">base.go</text>
+  <text class="comment" x="310" y="148">Agent统一基类</text>
+  <text class="file" x="257" y="164">user.go</text>
+  <text class="comment" x="300" y="164">用户 Buddy Agent</text>
+  <text class="file" x="257" y="180">expert.go</text>
+  <text class="comment" x="315" y="180">专家 Agent</text>
+  <text class="file" x="257" y="196">system.go</text>
+  <text class="comment" x="315" y="196">系统调度Agent</text>
+
+  <!-- system/ -->
+  <rect x="450" y="114" width="195" height="72" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text class="dir" x="462" y="132">system/</text>
+  <text class="file" x="462" y="148">dispatcher.go</text>
+  <text class="comment" x="540" y="148">统一调度器</text>
+  <text class="file" x="462" y="164">matcher.go</text>
+  <text class="comment" x="520" y="164">领域匹配引擎</text>
+  <text class="file" x="462" y="180">audit.go</text>
+  <text class="comment" x="505" y="180">审计日志</text>
+
+  <!-- Row 3 -->
+  <!-- protocol/ -->
+  <rect x="40" y="194" width="195" height="44" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text class="dir" x="52" y="212">protocol/</text>
+  <text class="file" x="52" y="228">message.go</text>
+  <text class="comment" x="125" y="228">Agent间消息格式</text>
+
+  <!-- queue/ -->
+  <rect x="245" y="194" width="195" height="86" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="dir" x="257" y="212">queue/</text>
+  <text class="file" x="257" y="228">client.go</text>
+  <text class="comment" x="310" y="228">Redis客户端管理</text>
+  <text class="file" x="257" y="244">producer.go</text>
+  <text class="comment" x="330" y="244">LPUSH生产者</text>
+  <text class="file" x="257" y="260">consumer.go</text>
+  <text class="comment" x="335" y="260">BRPOP消费者</text>
+  <text class="file" x="257" y="276">lists.go</text>
+  <text class="comment" x="295" y="276">List Key定义</text>
+
+  <!-- router/ -->
+  <rect x="450" y="194" width="195" height="58" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="dir" x="462" y="212">router/</text>
+  <text class="file" x="462" y="228">router.go</text>
+  <text class="comment" x="510" y="228">请求路由编排</text>
+  <text class="file" x="462" y="244">ratelimit.go</text>
+  <text class="comment" x="530" y="244">次数限制中间件</text>
+</svg>
